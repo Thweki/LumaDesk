@@ -180,11 +180,11 @@ To validate on Windows: run `dotnet run --project tests/LumaDesk.Tests -c Releas
 
 ## 实验性夜间时段 / Experimental night window
 
-在“设置 → 应用 → 夜间时段（实验性）”中设置本地时间的开始和结束时刻（24 小时制 `HH:mm`），点击“应用时段”，再开启开关。默认关闭，建议时段为 `21:00–07:00`，支持跨午夜；开始和结束不能相同。应用运行期间，每个屏幕的软件调暗至少为 35%，更强的手动调暗会保留。它不改变硬件背光、亮度滑块、预设或记忆亮度。
+在“设置 → 应用 → 夜间时段（实验性）”中设置本地时间的开始和结束时刻（24 小时制 `HH:mm`），点击“应用时段”，再开启开关。默认关闭，建议时段为 `21:00–07:00`，支持跨午夜；开始和结束不能相同。可按天选择，或直接点“每天”“工作日”“周末”。跨午夜按开始日计算，例如周五晚上的时段延续到周六早上。拖动软件调暗滑块（1%–85%）时，预览会显示当前或下一个符合条件的时段，点击“应用时段”才会保存。旧设置沿用每天 35% 的下限，更强的手动调暗会保留。它不改变硬件背光、亮度滑块、预设或记忆亮度。
 
-启动、刷新屏幕后以及约每 20 秒检查当前时段。休眠或系统时间变化后按当前本地时间判断，不补跑错过的时段。结束时恢复当前手动调暗，期间的亮度调整不会被旧快照覆盖。关闭开关立即移除夜间调暗；“重置调暗”（默认 `Ctrl+Alt+0`）会清除调暗并暂停本次时段，直到下次每日时段、修改时段、关闭后重新开启或重启应用。这是按时间触发的临时遮罩，与空闲检测无关，也不会关闭显示器电源。
+启动、刷新屏幕后以及约每 20 秒检查当前时段。休眠或系统时间变化后按当前本地时间判断，不补跑错过的时段。结束时恢复当前手动调暗，期间的亮度调整不会被旧快照覆盖。关闭开关立即移除夜间调暗；“重置调暗”（默认 `Ctrl+Alt+0`）会清除调暗并暂停本次时段，直到下次选中的时段、修改时段、关闭后重新开启或重启应用。这是按时间触发的临时遮罩，与空闲检测无关，也不会关闭显示器电源。
 
-Enable **Settings → Application → Night window (experimental)** after choosing start/end times and clicking **Apply window**. Defaults off. See the [English usage notes](../README.en.md#experimental-night-window) for suspension and restoration behavior.
+Enable **Settings → Application → Night window (experimental)** after choosing the start days, times and minimum dimming and clicking **Apply window**. The preview uses the same local-time calculation as the overlay. An overnight interval belongs to the day it starts. Defaults off. See the [English usage notes](../README.en.md#experimental-night-window) for suspension and restoration behavior.
 
 ## 命令行
 
