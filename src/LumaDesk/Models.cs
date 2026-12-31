@@ -172,6 +172,8 @@ public sealed class Preferences
     public bool ExperimentalNightDimming { get; set; }
     public string NightDimmingStart { get; set; } = "21:00";
     public string NightDimmingEnd { get; set; } = "07:00";
+    public List<DayOfWeek>? NightDimmingDays { get; set; } = new(Enum.GetValues<DayOfWeek>());
+    public int NightDimmingPercent { get; set; } = 35;
     public Dictionary<string, PresetDisplay> RememberedBrightness { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     public HotkeyBinding BrightnessUp { get; set; } = new() { Key = 0x26 };
     public HotkeyBinding BrightnessDown { get; set; } = new() { Key = 0x28 };

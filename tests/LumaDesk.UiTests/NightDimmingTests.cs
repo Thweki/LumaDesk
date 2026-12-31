@@ -87,11 +87,27 @@ internal static partial class Program
             // Detached options never start discovery or write hardware.
             preferences.ExperimentalNightDimming = false;
             var controls = owner.CreateNightDimmingOptions();
-            var toggle = Descendants<CheckBox>(controls).Single();
+            var toggle = Descendants<CheckBox>(controls).Single(element =>
+                AutomationProperties.GetAutomationId(element) == "night-dimming-enabled");
             Check(toggle.IsChecked == false && AutomationProperties.GetAutomationId(toggle) == "night-dimming-enabled",
                 "Application settings expose an explicitly disabled experimental toggle");
             Check(Descendants<TextBox>(controls).Select(t => t.Text).SequenceEqual(new[] { "21:00", "07:00" }),
                 "Night settings expose both editable 24-hour endpoints");
+            var choices = Descendants<CheckBox>(controls).Where(element =>
+                AutomationProperties.GetAutomationId(element).StartsWith("night-dimming-day-")).ToArray();
+            var apply = Descendants<Button>(controls).Single(element =>
+                AutomationProperties.GetAutomationId(element) == "night-dimming-apply");
+            var preview = Descendants<TextBlock>(controls).Single(element =>
+                AutomationProperties.GetAutomationId(element) == "night-dimming-preview");
+            var strength = Descendants<Slider>(controls).Single();
+            Check(choices.Length == 7 && choices.All(choice => choice.IsChecked == true) &&
+                strength.Value == 35 && apply.IsEnabled, "Night settings preserve daily defaults");
+            foreach (var choice in choices) choice.IsChecked = false;
+            Check(!apply.IsEnabled && preview.Text == L.T("night.noDays"), "Empty day selection cannot be applied");
+            choices[4].IsChecked = true;
+            strength.Value = 48;
+            Check(apply.IsEnabled && preview.Text.Contains("48") && preferences.NightDimmingPercent == 35 &&
+                preferences.NightDimmingDays?.Count == 7, "A draft previews the new schedule without changing preferences");
         }
         finally
         {

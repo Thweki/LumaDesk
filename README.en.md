@@ -51,7 +51,9 @@ The same page lets you choose a light or dark theme and switch between English, 
 
 ### Experimental night window
 
-To dim your screens on a schedule, open **Settings → Application → Night window (experimental)**, enter local start and end times, select **Apply window**, and enable the switch. It starts off and supports overnight schedules. While active, LumaDesk applies at least 35% software shading and preserves any stronger manual shading. Your manual shading level returns when the window ends. Press `Ctrl+Alt+0` to clear shading early and suspend the current window.
+Open **Settings → Application → Night window (experimental)**. Choose the start days, local start and end times and minimum software dimming (1%–85%). Check the preview, select **Apply window**, then enable the switch. It starts off. Existing schedules keep their daily 35% minimum.
+
+A Friday-only `21:00–07:00` window continues into Saturday morning and does not start again on Saturday night. Stronger manual dimming stays in effect. When the window ends, LumaDesk returns to your current manual level. Press `Ctrl+Alt+0` to clear shading early and suspend this occurrence.
 
 ## Build from source
 
